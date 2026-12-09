@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fathima Misna & Muhammed Saad//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fathima-misna-muhammed-saad-wedding-20261225@wedding
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=Asia/Kolkata:20261225T173000
+DTEND;TZID=Asia/Kolkata:20261225T210000
+SUMMARY:Fathima Misna & Muhammed Saad Wedding
+DESCRIPTION:In the name of Allah, the Most Gracious, Beneficent & Merciful. Mr. Aboobacker & Mrs. Haseena (Poolakandi House, P.O Chaliyam) cordially invite you to the wedding of Fathima Misna & Muhammed Saad.\n\nNikkah: 9:30 AM at Juma Masjid, Chaliyam\nReception: 5:30 PM - 9:00 PM at Royal Alliance Auditorium, Feroke\nContact: 9895201220
+LOCATION:Royal Alliance Auditorium, Feroke, Kerala
+END:VEVENT
+END:VCALENDAR
