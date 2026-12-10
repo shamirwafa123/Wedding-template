@@ -88,27 +88,38 @@
       }
 
       state = "opening";
+      overlay.classList.add("is-opening");
+      envelopeStage && envelopeStage.classList.add("is-opening");
       seal && seal.classList.add("is-opened");
       eyebrow && eyebrow.classList.add("is-fading");
       footer && footer.classList.add("is-fading");
       flap && flap.classList.add("is-open");
 
+      // Swap flap z-index right at the 90deg midpoint so it never snaps behind early
+      timers.push(
+        setTimeout(() => {
+          flap && flap.classList.add("is-behind");
+        }, 420)
+      );
+
+      // Glide the invitation card smoothly out from inside the pocket
       timers.push(
         setTimeout(() => {
           card && card.classList.add("is-risen");
-        }, 650)
+        }, 560)
       );
 
+      // Dissolve intro gently into the Hero
       timers.push(
         setTimeout(() => {
           state = "leaving";
           overlay.classList.add("is-leaving");
           document.documentElement.classList.remove("intro-active");
           onOpened();
-        }, 2050)
+        }, 1680)
       );
 
-      timers.push(setTimeout(finishImmediate, 3100));
+      timers.push(setTimeout(finishImmediate, 2650));
     }
 
     function skipIntro() {
@@ -117,6 +128,7 @@
     }
 
     seal && seal.addEventListener("click", openEnvelope);
+    envelopeStage && envelopeStage.addEventListener("click", openEnvelope);
     openBtn && openBtn.addEventListener("click", openEnvelope);
     skipBtn && skipBtn.addEventListener("click", skipIntro);
 
