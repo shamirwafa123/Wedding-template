@@ -367,6 +367,36 @@
       });
     }
 
+    // Share Invitation button (Native Web Share API with Clipboard fallback)
+    const shareBtn = document.getElementById("share-invitation-btn");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        const shareUrl = window.location.href.split("#")[0];
+        const shareTitle = `${cfg.bride.name} & ${cfg.groom.name} — Wedding Invitation`;
+        const shareText = `Insha Allah, you are cordially invited to the wedding of ${cfg.bride.name} & ${cfg.groom.name} on ${cfg.date.display} (${cfg.date.hijri}).\nNikkah: ${cfg.date.nikkah.time} at ${cfg.date.nikkah.venue}\nReception: 5:30 PM – 9:00 PM at ${cfg.venue.displayName}, Feroke.`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: shareTitle,
+              text: shareText,
+              url: shareUrl,
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        const ok = await copyToClipboard(`${shareText}\n${shareUrl}`);
+        showToast(
+          ok
+            ? "Invitation link copied — ready to share"
+            : "Couldn't share — please copy the link from your browser"
+        );
+      });
+    }
+
     // Wire calendar links
     const links = buildCalendarLinks(cfg);
     const calGoogle = document.getElementById("cal-google");
