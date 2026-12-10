@@ -567,8 +567,33 @@
       if (eqRaf) cancelAnimationFrame(eqRaf);
       fadeVolume(0, 0.4, () => {
         audio.pause();
+        if (audioCtx && audioCtx.state === "running") {
+          audioCtx.suspend().catch(() => {});
+        }
       });
     }
+
+    function stopImmediately() {
+      if (fadeRaf) cancelAnimationFrame(fadeRaf);
+      if (eqRaf) cancelAnimationFrame(eqRaf);
+      isPlaying = false;
+      audio.pause();
+      audio.volume = 0;
+      if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
+      updateUI();
+    }
+
+    // Stop music immediately when closing browser, leaving page, or switching apps/locking phone
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && isPlaying) {
+        stopImmediately();
+      }
+    });
+    window.addEventListener("pagehide", stopImmediately);
+    window.addEventListener("beforeunload", stopImmediately);
+    window.addEventListener("unload", stopImmediately);
 
     btn.addEventListener("click", () => {
       if (isPlaying) {
