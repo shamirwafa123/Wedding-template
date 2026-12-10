@@ -9,7 +9,6 @@ window.WEDDING_CONFIG = {
   hosts: {
     names: "Mr. Aboobacker & Mrs. Haseena",
     address: "Poolakandi House, P.O Chaliyam",
-    phone: "9895201220",
   },
   bride: {
     name: "Fathima Misna",
